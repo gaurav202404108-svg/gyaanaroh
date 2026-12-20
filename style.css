@@ -16,6 +16,8 @@ nav,.actions,.filters{display:flex;align-items:center;gap:14px;flex-wrap:wrap}na
 :root{--ink:#10283b;--muted:#526274;--green:#173b54;--lime:#e5c38a;--paper:#f6f0e5;--line:#e0d5c1;--white:#fffaf2}
 body{background:var(--paper)}.top{background:#f6f0e5f2}.brandLogo{width:54px;height:44px;object-fit:cover;object-position:center;border-radius:8px}.hero{background:radial-gradient(ellipse at 12% 15%,#e9d8b7,transparent 55%)}.eyebrow{color:#926629}.heroPhoto{box-shadow:0 18px 50px #10283b30}.process{background:#e9dfca}.choose,.filters button[aria-pressed=true]{background:var(--green);color:white}.checkPanel{background:var(--white);border:1px solid var(--line);border-radius:20px;padding:24px;margin-top:20px;max-width:700px}.checkPanel progress{width:100%;accent-color:#a47735}.checkPanel label{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.checkPanel input{accent-color:var(--green);width:18px;height:18px}.checkPanel button{margin-top:15px}
 :root #contactPhones{display:flex;flex-direction:column;gap:5px}
+.brandLogo{width:110px;height:60px;object-fit:contain;border-radius:0}
+.heroPhoto{background-image:url('campus.jpg');background-position:center;background-size:cover}
 .heroPhoto{background-image:linear-gradient(0deg,#10283ba8,transparent 40%),url('campus.jpg')}
 .consent{display:flex!important;align-items:flex-start;gap:10px!important;line-height:1.5}
 .consent input{width:auto;accent-color:#e5c38a}
