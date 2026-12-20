@@ -14,6 +14,10 @@
 <body>
 <header class="top"><a class="brand" href="#home"><img class="brandLogo" src="gyaanaroh-logo.png" alt="GYAANAROH home"></a><nav aria-label="Main navigation"><a href="#cities">Explore cities</a><a href="#process">How it works</a><a href="#checklist">Checklist</a></nav><a class="button" href="#guidance">Get guidance</a></header>
 <main id="home">
+<section id="finder" class="section finder"><p class="eyebrow">STUDENT TOOLKIT</p><h2>Find & compare colleges</h2><p class="intro">Explore a starter directory and compare official admission pathways. Verify current fees and eligibility with each institution.</p>
+<div class="finderFilters"><label>City<select id="findCity"><option value="">All cities</option><option>Dehradun</option><option>Delhi</option><option>Bengaluru</option></select></label><label>Study area<select id="findArea"><option value="">All areas</option><option>Business</option><option>Technology</option><option>Law</option><option>Arts</option><option>Science</option></select></label><label>Search<input id="findQuery" placeholder="Institution name"></label></div>
+<p id="findCount" role="status"></p><div id="findResults" class="cityGrid"></div>
+<h3>Compare shortlist</h3><p class="intro">Select up to three institutions.</p><div id="compareTable"></div></section>
 <section class="hero">
   <div class="heroText"><p class="eyebrow">STUDENT ADMISSION GUIDANCE</p><h1>Find your place.<br><em>Shape your future.</em></h1><p>Explore college pathways in Dehradun, Delhi and Bengaluru with practical, student-first admission guidance.</p><div class="actions"><a class="button" href="#cities">Explore destinations</a><a class="outline" href="#guidance">Request guidance</a></div></div>
   <div class="heroPhoto" role="img" aria-label="Students studying together"></div>
@@ -30,6 +34,6 @@
 <section id="guidance" class="section"><div class="enquiry"><div><p class="eyebrow">PERSONAL GUIDANCE</p><h2>Start your shortlist</h2><p>Share your preferences with GYAANAROH to request admission guidance.</p></div>
 <form id="guideForm"><label>Your name<input name="name" required minlength="2" maxlength="80" autocomplete="name"></label><label>Phone number<input name="phone" type="tel" required maxlength="21" autocomplete="tel"></label><label>Preferred city<select name="city" required><option value="">Select a city</option><option>Dehradun</option><option>Delhi</option><option>Bengaluru</option><option>Not sure</option></select></label><label>Course or interest<input name="course" required minlength="2" maxlength="120" placeholder="e.g. BBA, computer science"></label><label class="consent"><input type="checkbox" name="consent" required> I agree to share these details with GYAANAROH for admission guidance.</label><button class="button" type="submit">Request guidance</button><p id="result" role="status"></p></form></div></section>
 </main><footer><strong>GYAANAROH</strong><span>A Journey Towards Excellence</span><div id="contactPhones"></div><a href="#home">Back to top ↑</a></footer>
-<script src="config.js"></script><script src="app.js"></script>
+<script src="config.js"></script><script src="app.js"></script><script src="finder.js"></script>
 </body>
 </html>
