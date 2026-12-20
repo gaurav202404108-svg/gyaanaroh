@@ -58,7 +58,8 @@ export const server = http.createServer(async (req, res) => {
   try {
     const url = new URL(req.url, 'http://localhost');
     const origin = req.headers.origin;
-    const sameOrigin = origin && origin === `http://${req.headers.host}`;
+    const sameOrigin = origin && (origin === `http://${req.headers.host}` ||
+      (process.env.RENDER === 'true' && origin === `https://${req.headers.host}`));
     if (origin && !sameOrigin && origin !== allowedOrigin) return reply(res, 403, { error: 'Origin not allowed' });
     if (origin && (sameOrigin || origin === allowedOrigin)) {
       res.setHeader('Access-Control-Allow-Origin', origin);
