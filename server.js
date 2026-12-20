@@ -1,6 +1,6 @@
 import http from 'node:http';
 import { DatabaseSync } from 'node:sqlite';
-import { mkdirSync, readFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, statSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { randomUUID, timingSafeEqual } from 'node:crypto';
@@ -8,7 +8,10 @@ import { randomUUID, timingSafeEqual } from 'node:crypto';
 const root = path.dirname(fileURLToPath(import.meta.url));
 const port = Number(process.env.PORT || 8080);
 const adminToken = process.env.ADMIN_TOKEN || '';
-const enquiriesEnabled = process.env.ENQUIRIES_ENABLED === 'true' || !process.env.RENDER;
+const enquiriesEnabled = process.env.RENDER
+  ? process.env.ENQUIRIES_ENABLED === 'true' && process.env.DURABLE_STORAGE_CONFIRMED === 'true' &&
+    Boolean(process.env.DB_PATH) && adminToken.length >= 24
+  : process.env.ENQUIRIES_ENABLED !== 'false';
 const allowedOrigin = process.env.SITE_ORIGIN || '';
 const dbPath = process.env.DB_PATH || path.join(root, 'data', 'enquiries.sqlite');
 if (dbPath !== ':memory:') mkdirSync(path.dirname(dbPath), { recursive: true });
@@ -28,6 +31,19 @@ const assets = new Map([['/', ['index.html','text/html']], ['/index.html',['inde
   ['/gyaanaroh-logo.png',['gyaanaroh-logo.png','image/png']], ['/config.js',['config.js','text/javascript']],
   ['/admin',['admin.html','text/html']], ['/admin.js',['admin.js','text/javascript']],
   ...['campus','dehradun','delhi','bengaluru'].map(name => ['/' + name + '.jpg', [name + '.jpg', 'image/jpeg']])]);
+const assetCache = new Map();
+function serveAsset(res, file, type) {
+  let asset = assetCache.get(file);
+  if (!asset) {
+    const fullPath = path.join(root, file);
+    const content = readFileSync(fullPath);
+    const etag = '"' + statSync(fullPath).mtimeMs.toString(36) + '-' + content.length.toString(36) + '"';
+    asset = { content, etag }; assetCache.set(file, asset);
+  }
+  res.writeHead(200, { 'Content-Type': type, ETag: asset.etag,
+    'Cache-Control': type.startsWith('image/') ? 'public, max-age=86400' : 'no-cache' });
+  res.end(asset.content);
+}
 const attempts = new Map();
 function authorized(value) {
   if (adminToken.length < 24) return false;
@@ -103,7 +119,7 @@ export const server = http.createServer(async (req, res) => {
     }
     if (req.method === 'GET' && assets.has(url.pathname)) {
       const [file, type] = assets.get(url.pathname);
-      res.writeHead(200, { 'Content-Type': type }); return res.end(readFileSync(path.join(root, file)));
+      return serveAsset(res, file, type);
     }
     return reply(res, 404, { error: 'Not found' });
   } catch { if (!res.headersSent) return reply(res, 400, { error: 'Invalid request' }); res.end(); }
