@@ -1,11 +1,10 @@
-# Vidyarah
+# GYAANAROH
 
-Student-first admissions guidance website for Dehradun, Delhi and Bengaluru.
-Includes city filters, links to official university guidance and a downloadable
-personal shortlist. Photos are illustrative and loaded from Unsplash.
+A Journey Towards Excellence. A student-first admissions guidance site for
+Dehradun, Delhi and Bengaluru, featuring city filters, official university
+links, a downloadable guidance summary and a locally saved application checklist.
 
-Open `index.html` directly or serve the folder with any static web server.
-The guidance form does not send enquiries to an advisor; connect a secure
-enquiry backend before collecting student contact details.
-
-Admission requirements and dates change. Confirm them with each institution.
+Open index.html or publish the repository with GitHub Pages.
+The form prepares a summary only; it does not submit enquiries to an advisor.
+Verify eligibility, fees and dates on official university sites.
+Campus photos are illustrative and loaded from Unsplash.
