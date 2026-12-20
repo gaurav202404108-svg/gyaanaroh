@@ -18,6 +18,10 @@ body{background:var(--paper)}.top{background:#f6f0e5f2}.brandLogo{width:54px;hei
 :root #contactPhones{display:flex;flex-direction:column;gap:5px}
 .brandLogo{width:110px;height:60px;object-fit:contain;border-radius:0}
 .heroPhoto{background-image:url('campus.jpg');background-position:center;background-size:cover}
+.finderFilters{display:flex;flex-wrap:wrap;gap:12px;margin:20px 0}
+.finderFilters label{display:grid;gap:5px;font-size:14px}.finderFilters input,.finderFilters select{padding:10px;border:1px solid var(--line);border-radius:8px;background:white;color:var(--ink)}
+#findResults .checkPanel{margin:10px 0;display:grid;gap:12px;align-content:start}
+#compareTable{overflow:auto}#compareTable table{border-collapse:collapse;width:100%}#compareTable td,#compareTable th{padding:10px;border:1px solid var(--line);text-align:left}
 .heroPhoto{background-image:linear-gradient(0deg,#10283ba8,transparent 40%),url('campus.jpg')}
 .consent{display:flex!important;align-items:flex-start;gap:10px!important;line-height:1.5}
 .consent input{width:auto;accent-color:#e5c38a}
