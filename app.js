@@ -1,4 +1,10 @@
 const filters = document.querySelectorAll('[data-filter]');
+for (const number of window.GYAANAROH_PHONES || []) {
+  const phone = document.createElement('a');
+  phone.textContent = 'Call ' + number;
+  phone.href = 'tel:' + number.replace(/[^+0-9]/g, '');
+  document.querySelector('#contactPhones').append(phone);
+}
 const cities = document.querySelectorAll('[data-city]');
 filters.forEach(button => button.addEventListener('click', () => {
   filters.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
@@ -6,27 +12,29 @@ filters.forEach(button => button.addEventListener('click', () => {
 }));
 const form = document.querySelector('#guideForm');
 const result = document.querySelector('#result');
-const download = document.querySelector('#download');
-let summary = '';
 document.querySelectorAll('[data-select]').forEach(button => button.addEventListener('click', () => {
   form.elements.city.value = button.dataset.select;
   document.querySelector('#guidance').scrollIntoView({ behavior: 'smooth' });
   form.elements.course.focus({ preventScroll: true });
 }));
-form.addEventListener('submit', event => {
+form.addEventListener('submit', async event => {
   event.preventDefault();
   const data = new FormData(form);
-  summary = 'GYAANAROH guidance summary\nName: ' + data.get('name') + '\nCity: ' + data.get('city') + '\nCourse: ' + data.get('course');
-  result.textContent = 'Summary ready. Download it to share with your advisor. No request has been sent.';
-  download.hidden = false;
-});
-form.addEventListener('input', () => { summary = ''; download.hidden = true; result.textContent = ''; });
-download.addEventListener('click', () => {
-  if (!summary) return;
-  const url = URL.createObjectURL(new Blob([summary], { type: 'text/plain' }));
-  const link = document.createElement('a');
-  link.href = url; link.download = 'gyaanaroh-guidance.txt'; link.click();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  const button = form.querySelector('button[type="submit"]');
+  button.disabled = true; result.textContent = 'Sending request...';
+  try {
+    const base = window.GYAANAROH_API || (location.protocol === 'file:' ? '' : location.origin);
+    if (!base || location.hostname.endsWith('github.io') && !window.GYAANAROH_API) throw new Error('Guidance requests are not connected yet. Please try again after the service is enabled.');
+    const response = await fetch(base.replace(/\/$/, '') + '/api/enquiries', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name: data.get('name'), phone: data.get('phone'), city: data.get('city'), course: data.get('course'), consent: data.get('consent') === 'on' })
+    });
+    const body = await response.json();
+    if (!response.ok) throw new Error(body.error || 'Request failed.');
+    result.textContent = 'Request received. Reference: ' + body.id;
+    form.reset();
+  } catch (error) { result.textContent = error.message || 'Unable to send. Please try again.'; }
+  finally { button.disabled = false; }
 });
 const checklist = ['Review programme eligibility', 'Collect marksheets and certificates', 'Check entrance exam requirements', 'Compare fees and living costs', 'Confirm official application dates'];
 const checkKey = 'gyaanaroh.checklist.v1';
