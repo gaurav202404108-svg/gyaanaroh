@@ -30,6 +30,7 @@ const assets = new Map([['/', ['index.html','text/html']], ['/index.html',['inde
   ['/style.css',['style.css','text/css']], ['/app.js',['app.js','text/javascript']],
   ['/gyaanaroh-logo.png',['gyaanaroh-logo.png','image/png']], ['/config.js',['config.js','text/javascript']],
   ['/admin',['admin.html','text/html']], ['/admin.js',['admin.js','text/javascript']],
+  ['/finder.js',['finder.js','text/javascript']],
   ...['campus','dehradun','delhi','bengaluru'].map(name => ['/' + name + '.jpg', [name + '.jpg', 'image/jpeg']])]);
 const assetCache = new Map();
 function serveAsset(res, file, type) {
