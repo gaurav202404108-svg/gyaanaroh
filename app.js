@@ -12,6 +12,20 @@ filters.forEach(button => button.addEventListener('click', () => {
 }));
 const form = document.querySelector('#guideForm');
 const result = document.querySelector('#result');
+const submit = form.querySelector('button[type="submit"]');
+const apiBase = (window.GYAANAROH_API || (location.protocol === 'file:' ? '' : location.origin)).replace(/\/$/, '');
+submit.disabled = true;
+if (apiBase) {
+  fetch(apiBase + '/api/health', { signal: AbortSignal.timeout(60000) })
+    .then(response => { if (!response.ok) throw new Error(); return response.json(); })
+    .then(health => {
+      submit.disabled = !health.enquiriesEnabled;
+      if (!health.enquiriesEnabled) result.textContent = 'Online requests are not available yet. Please call us using the numbers below.';
+    })
+    .catch(() => { result.textContent = 'The enquiry service is unavailable. Please call us or refresh later.'; });
+} else {
+  result.textContent = 'The enquiry service is not connected.';
+}
 document.querySelectorAll('[data-select]').forEach(button => button.addEventListener('click', () => {
   form.elements.city.value = button.dataset.select;
   document.querySelector('#guidance').scrollIntoView({ behavior: 'smooth' });
