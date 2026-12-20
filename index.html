@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="GYAANAROH offers student-first college and admission guidance across Dehradun, Delhi and Bengaluru.">
+<link rel="canonical" href="https://gaurav202404108-svg.github.io/gyaanaroh/">
+<meta property="og:title" content="GYAANAROH | Admission Guidance">
+<meta property="og:description" content="Explore college admission guidance in Dehradun, Delhi and Bengaluru.">
+<meta property="og:url" content="https://gaurav202404108-svg.github.io/gyaanaroh/">
 <title>GYAANAROH | A Journey Towards Excellence</title>
 <link rel="stylesheet" href="style.css">
 </head>
@@ -23,9 +27,9 @@
 </div><p class="fine">Images are illustrative, not photographs of the listed institutions. Links lead to independent official university sites.</p></section>
 <section id="process" class="section process"><p class="eyebrow">THE GYAANAROH JOURNEY</p><h2>Guidance in three steps</h2><div class="steps"><article><b>01</b><h3>Share your goals</h3><p>Tell us your preferred city, course and study interests.</p></article><article><b>02</b><h3>Compare options</h3><p>Review eligibility, costs and official application requirements.</p></article><article><b>03</b><h3>Plan your application</h3><p>Prepare documents and follow the institution's published timeline.</p></article></div></section>
 <section id="checklist" class="section"><p class="eyebrow">STUDENT TOOLKIT</p><h2>Application checklist</h2><p class="intro">Track your preparation on this device. Requirements vary by institution.</p><div class="checkPanel"><progress id="checkProgress" value="0" max="5"></progress><p id="checkStatus" role="status"></p><div id="checkItems"></div><button id="resetChecks" class="outline" type="button">Reset checklist</button></div></section>
-<section id="guidance" class="section"><div class="enquiry"><div><p class="eyebrow">PERSONAL GUIDANCE</p><h2>Start your shortlist</h2><p>Prepare your preferences for a guidance conversation. Your details stay in this browser until you choose to share them.</p></div>
-<form id="guideForm"><label>Your name<input name="name" required maxlength="80" autocomplete="name"></label><label>Preferred city<select name="city" required><option value="">Select a city</option><option>Dehradun</option><option>Delhi</option><option>Bengaluru</option><option>Not sure</option></select></label><label>Course or interest<input name="course" required maxlength="120" placeholder="e.g. BBA, computer science"></label><button class="button" type="submit">Prepare guidance summary</button><p id="result" role="status"></p><button type="button" id="download" class="outline" hidden>Download summary</button></form></div></section>
-</main><footer><strong>GYAANAROH</strong><span>A Journey Towards Excellence</span><a href="#home">Back to top ↑</a></footer>
-<script src="app.js"></script>
+<section id="guidance" class="section"><div class="enquiry"><div><p class="eyebrow">PERSONAL GUIDANCE</p><h2>Start your shortlist</h2><p>Share your preferences with GYAANAROH to request admission guidance.</p></div>
+<form id="guideForm"><label>Your name<input name="name" required minlength="2" maxlength="80" autocomplete="name"></label><label>Phone number<input name="phone" type="tel" required maxlength="21" autocomplete="tel"></label><label>Preferred city<select name="city" required><option value="">Select a city</option><option>Dehradun</option><option>Delhi</option><option>Bengaluru</option><option>Not sure</option></select></label><label>Course or interest<input name="course" required minlength="2" maxlength="120" placeholder="e.g. BBA, computer science"></label><label class="consent"><input type="checkbox" name="consent" required> I agree to share these details with GYAANAROH for admission guidance.</label><button class="button" type="submit">Request guidance</button><p id="result" role="status"></p></form></div></section>
+</main><footer><strong>GYAANAROH</strong><span>A Journey Towards Excellence</span><div id="contactPhones"></div><a href="#home">Back to top ↑</a></footer>
+<script src="config.js"></script><script src="app.js"></script>
 </body>
 </html>
