@@ -1,6 +1,17 @@
 const directory = [
+  { name: "Tula's Institute", city: 'Dehradun', areas: ['Technology','Business'], url: 'https://tulas.edu.in/' },
+  { name: 'DIT University', city: 'Dehradun', areas: ['Technology','Business','Law','Science'], url: 'https://www.dituniversity.edu.in/ug-courses/admissions/admissions' },
+  { name: 'Dev Bhoomi Uttarakhand University', city: 'Dehradun', areas: ['Technology','Business','Science'], url: 'https://www.dbuu.ac.in/programmes/all-programmes.php' },
   { name: 'UPES', city: 'Dehradun', areas: ['Business','Technology','Law'], url: 'https://www.upes.ac.in/' },
   { name: 'University of Delhi', city: 'Delhi', areas: ['Business','Arts','Science'], url: 'https://admission.uod.ac.in/' },
+  { name: 'Jamia Millia Islamia', city: 'Delhi', areas: ['Technology','Arts','Science','Law'], url: 'https://admission.jmi.ac.in/' },
+  { name: 'Amity University Noida', city: 'Noida', areas: ['Business','Technology','Law','Arts','Science'], url: 'https://noida.amity.edu/admissions/' },
+  { name: 'Sharda University', city: 'Noida', areas: ['Business','Technology','Law','Arts','Science'], url: 'https://admissions.sharda.ac.in/apply/' },
+  { name: 'Galgotias University', city: 'Noida', areas: ['Business','Technology','Law','Science'], url: 'https://www.galgotiasuniversity.edu.in/' },
+  { name: 'JSS Academy of Technical Education Noida', city: 'Noida', areas: ['Technology'], url: 'https://jssaten.ac.in/' },
+  { name: 'REVA University', city: 'Bengaluru', areas: ['Business','Technology','Law','Arts','Science'], url: 'https://www.reva.edu.in/admission-overview' },
+  { name: 'JAIN University', city: 'Bengaluru', areas: ['Business','Technology','Arts','Science'], url: 'https://www.jainuniversity.ac.in/admission' },
+  { name: 'PES University', city: 'Bengaluru', areas: ['Technology','Business','Science'], url: 'https://pes.edu/admissions/' },
   { name: 'CHRIST University', city: 'Bengaluru', areas: ['Business','Technology','Law','Arts','Science'], url: 'https://christuniversity.in/admission-ug' }
 ];
 const $ = id => document.getElementById(id);
