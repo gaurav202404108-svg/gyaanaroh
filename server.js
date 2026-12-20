@@ -8,6 +8,7 @@ import { randomUUID, timingSafeEqual } from 'node:crypto';
 const root = path.dirname(fileURLToPath(import.meta.url));
 const port = Number(process.env.PORT || 8080);
 const adminToken = process.env.ADMIN_TOKEN || '';
+const enquiriesEnabled = process.env.ENQUIRIES_ENABLED === 'true' || !process.env.RENDER;
 const allowedOrigin = process.env.SITE_ORIGIN || '';
 const dbPath = process.env.DB_PATH || path.join(root, 'data', 'enquiries.sqlite');
 if (dbPath !== ':memory:') mkdirSync(path.dirname(dbPath), { recursive: true });
@@ -24,7 +25,9 @@ const update = db.prepare('UPDATE enquiries SET status = ? WHERE id = ?');
 const remove = db.prepare('DELETE FROM enquiries WHERE id = ?');
 const assets = new Map([['/', ['index.html','text/html']], ['/index.html',['index.html','text/html']],
   ['/style.css',['style.css','text/css']], ['/app.js',['app.js','text/javascript']],
-  ['/gyaanaroh-logo.png',['gyaanaroh-logo.png','image/png']], ['/config.js',['config.js','text/javascript']]]);
+  ['/gyaanaroh-logo.png',['gyaanaroh-logo.png','image/png']], ['/config.js',['config.js','text/javascript']],
+  ['/admin',['admin.html','text/html']], ['/admin.js',['admin.js','text/javascript']],
+  ...['campus','dehradun','delhi','bengaluru'].map(name => ['/' + name + '.jpg', [name + '.jpg', 'image/jpeg']])]);
 const attempts = new Map();
 function authorized(value) {
   if (adminToken.length < 24) return false;
@@ -70,8 +73,9 @@ export const server = http.createServer(async (req, res) => {
       res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization');
       res.writeHead(204); return res.end();
     }
-    if (req.method === 'GET' && url.pathname === '/api/health') return reply(res, 200, { ok: true });
+    if (req.method === 'GET' && url.pathname === '/api/health') return reply(res, 200, { ok: true, enquiriesEnabled });
     if (req.method === 'POST' && url.pathname === '/api/enquiries') {
+      if (!enquiriesEnabled) return reply(res, 503, { error: 'Online enquiries are temporarily unavailable. Please call the consultancy.' });
       if (limited(req.socket.remoteAddress)) return reply(res, 429, { error: 'Too many requests. Try later.' });
       if (!req.headers['content-type']?.startsWith('application/json')) return reply(res, 415, { error: 'JSON required' });
       const data = await readBody(req);
